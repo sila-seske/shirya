@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shirya: AI planner and task tracker that sorts your plans into do now, later and let go</title>
+<meta name="description" content="Shirya is a free AI planner. Chat your plans, get them sorted into do now, later and let go, track tasks and streaks, and get gentle reminders. Try it without signing up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shirya: decide what to do now, what can wait, what to let go">
+<meta property="og:description" content="An AI planner with a task dashboard, streaks and gentle reminders, made for people with more plans than time.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shirya","applicationCategory":"ProductivityApplication","description":"An AI planning app that sorts your plans into do now, do later and let go, tracks tasks and streaks, and sends gentle reminders.","inLanguage":["en","ha"],"offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}</script>
+<style>
+:root{--bg:#EEF1F7;--surface:#fff;--soft:#E4E9F5;--ink:#141B45;--muted:#4F587F;--line:#CFD6EA;--brand:#2B3BA8;--on-brand:#fff;--now:#17694A;--now-bg:#E1F2E9;--later:#8A5A00;--later-bg:#FBEFD6;--drop:#A3333F;--drop-bg:#F8E3E6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1230;--surface:#171C42;--soft:#1F2551;--ink:#EDEFFA;--muted:#A5ACD1;--line:#2D3565;--brand:#9AA6FF;--on-brand:#0E1230;--now:#72D9A8;--now-bg:#12352A;--later:#F0C16A;--later-bg:#3A2E10;--drop:#F2909A;--drop-bg:#3B1A22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1230;--surface:#171C42;--soft:#1F2551;--ink:#EDEFFA;--muted:#A5ACD1;--line:#2D3565;--brand:#9AA6FF;--on-brand:#0E1230;--now:#72D9A8;--now-bg:#12352A;--later:#F0C16A;--later-bg:#3A2E10;--drop:#F2909A;--drop-bg:#3B1A22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:40rem;margin:0 auto;padding:.5rem 1rem 7.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0}.top .r{display:flex;gap:.4rem;align-items:center}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.ico{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(1.8rem,6.5vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:.75rem 0}
+h2{font-size:1.1rem;margin:0 0 .6rem}.muted{color:var(--muted)}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:.75rem;padding:.7rem 1.1rem;background:var(--brand);color:var(--on-brand);text-decoration:none;display:inline-block;text-align:center}
+button:disabled{opacity:.6;cursor:default}
+.ghost{background:var(--soft);color:var(--ink)}.sm{padding:.45rem .85rem;font-size:.9rem}.iconbtn{background:none;color:var(--ink);padding:.5rem}
+.mini{padding:.25rem .6rem;font-size:.8rem;background:var(--soft);color:var(--ink)}
+.x{background:none;color:var(--muted);padding:.05rem .5rem;font-size:1.3rem}
+.chip{background:var(--soft);color:var(--ink);font-weight:500;font-size:.9rem;padding:.4rem .75rem;border-radius:2rem}
+.link{background:none;color:var(--brand);padding:.25rem;font-weight:600;font-size:.9rem}
+input,textarea,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.75rem;padding:.65rem .75rem;width:100%}
+textarea{resize:vertical;min-height:5rem}label{display:grid;gap:.25rem;font-size:.875rem;color:var(--muted)}
+:is(button,input,textarea,select,a):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:1rem;margin-bottom:.85rem}
+.cheer{background:var(--now-bg);border-color:transparent;font-weight:500}.nudge{background:var(--later-bg);border-color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.85rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:.85rem 1rem}
+.stat b{display:block;font-size:2rem;line-height:1.1;font-weight:800;letter-spacing:-.03em}.stat span{color:var(--muted);font-size:.9rem}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}.heat i{aspect-ratio:1;border-radius:.4rem;background:var(--soft)}
+.heat .l1{background:color-mix(in srgb,var(--now) 35%,var(--soft))}.heat .l2{background:color-mix(in srgb,var(--now) 65%,var(--soft))}.heat .l3{background:var(--now)}
+.item{display:flex;align-items:flex-start;gap:.5rem;padding:.55rem 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}
+.item label{flex:1;display:flex;gap:.65rem;font-size:1rem;color:var(--ink)}
+.item input{width:1.35rem;height:1.35rem;accent-color:var(--brand);margin-top:.15rem;flex:none;padding:0}
+.item small{display:block;color:var(--muted);font-size:.875rem}.item.done span{text-decoration:line-through;color:var(--muted)}
+.add{display:flex;gap:.5rem;margin-bottom:.85rem}
+.log{padding:.25rem 0;display:flex;flex-direction:column;gap:.75rem;min-height:12rem;max-height:52vh;overflow-y:auto}
+.msg{max-width:92%;padding:.65rem .9rem;border-radius:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{background:var(--soft);border-bottom-left-radius:.3rem;align-self:flex-start}
+.msg.me{background:var(--brand);color:var(--on-brand);border-bottom-right-radius:.3rem;align-self:flex-end}.msg.wait{color:var(--muted);font-style:italic}
+.group{align-self:stretch;border-left:5px solid var(--c);background:var(--cb);border-radius:.25rem .75rem .75rem .25rem;padding:.6rem .9rem}
+.group h3{margin:0 0 .35rem;font-size:1rem;color:var(--c)}.group ul{margin:0;padding:0;list-style:none;display:grid;gap:.6rem}
+.group li b{display:block}.group li span,.group li em{display:block;font-size:.95rem;font-style:normal}.group li span{color:var(--muted)}
+.g-now{--c:var(--now);--cb:var(--now-bg)}.g-later{--c:var(--later);--cb:var(--later-bg)}.g-drop{--c:var(--drop);--cb:var(--drop-bg)}
+.ctl{border-top:1px solid var(--line);padding-top:.85rem;display:grid;gap:.75rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:.3rem 1rem calc(.3rem + env(safe-area-inset-bottom,0px));z-index:4}
+.nav>div{max-width:40rem;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end}
+.nav a{display:grid;justify-items:center;gap:.1rem;color:var(--muted);text-decoration:none;font-size:.75rem;font-weight:600;padding:.35rem}.nav a.on{color:var(--brand)}
+.nav .mid{margin-top:-1.7rem}.fab{width:3.6rem;height:3.6rem;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;border:4px solid var(--bg);box-shadow:0 4px 14px rgba(20,27,69,.3)}
+#toast{position:fixed;left:1rem;right:1rem;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));max-width:36rem;margin:0 auto;background:var(--ink);color:var(--bg);padding:.8rem 1rem;border-radius:.9rem;z-index:30}
+.sheet{position:fixed;inset:0;background:rgba(10,14,40,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--surface);width:100%;max-width:40rem;border-radius:1.25rem 1.25rem 0 0;padding:1.1rem 1rem calc(1.1rem + env(safe-area-inset-bottom,0px));display:grid;gap:.9rem;max-height:88vh;overflow:auto}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1rem;color:var(--ink)}.opt input{width:1.4rem;height:1.4rem;accent-color:var(--brand)}
+.modal{position:fixed;inset:0;background:rgba(10,14,40,.6);z-index:20;display:grid;place-items:center;padding:1rem;overflow:auto}
+.auth{background:var(--surface);width:100%;max-width:26rem;border-radius:1.25rem;padding:1.5rem 1.25rem 1.25rem;box-shadow:0 20px 60px rgba(10,14,40,.35);position:relative}
+.auth .logo{font-weight:800;font-size:1.1rem;margin-bottom:.9rem}.auth h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .25rem}
+.xclose{position:absolute;right:.5rem;top:.5rem;font-size:1.5rem;line-height:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:.8rem;padding:.25rem;margin:1rem 0}
+.tabs button{background:none;color:var(--muted);padding:.55rem;border-radius:.6rem;font-weight:600}.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.field{display:grid;gap:.3rem;margin-bottom:.9rem;font-size:.9rem;font-weight:600;color:var(--ink)}.pw{position:relative;display:block}.pw input{padding-right:4.5rem}
+.pw button{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);background:none;color:var(--muted);padding:.4rem .6rem;font-size:.85rem}
+.err{background:var(--drop-bg);color:var(--drop);border-radius:.7rem;padding:.6rem .8rem;font-size:.9rem;margin-bottom:.9rem}
+.fine{color:var(--muted);font-size:.8rem;text-align:center;margin:.8rem 0 0}
+ol{padding-left:1.25rem;display:grid;gap:.4rem}
+@media (prefers-reduced-motion:no-preference){.msg,.group,#toast,.auth{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="brand">Shirya</span><div class="r"><button class="ghost sm" id="loginb" type="button" data-auth="login">Log in</button><button class="iconbtn" id="gear" type="button" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></div>
+<main>
+<section id="v-dashboard"><div id="dash"></div></section>
+<section id="v-chat" hidden>
+<h2>Chat with Shirya</h2>
+<div class="card">
+<div class="log" id="log" aria-live="polite"><div class="msg ai">Sannu! I’m Shirya. What’s on your list? Write it all down, even the messy parts. You can write in English or Hausa.</div></div>
+<div class="ctl">
+<div class="chips"><button class="chip" id="ex" type="button">Try an example</button><button class="chip" id="checkin" type="button">Weekly check-in</button></div>
+<div class="two"><label>Free hours this week<input id="hours" type="number" inputmode="numeric" min="0" max="168" placeholder="e.g. 12"></label><label>Money I can spend (₦)<input id="money" type="number" inputmode="numeric" min="0" placeholder="e.g. 20000"></label></div>
+<label>Your plans<textarea id="box" placeholder="Open a small shop, finish my project, learn English…"></textarea></label>
+<button id="send" type="button">Sort my plans</button>
+</div></div>
+</section>
+<section id="v-tasks" hidden>
+<h2>Your tasks</h2>
+<div class="add"><input id="newt" placeholder="Add a task…" aria-label="New task" maxlength="200"><button id="addb" type="button">Add</button></div>
+<div id="tlist"></div>
+</section>
+</main>
+<nav class="nav"><div>
+<a href="#dashboard" id="n-dashboard"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Dashboard</a>
+<a href="#chat" id="n-chat" class="mid"><span class="fab"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></span>Chat</a>
+<a href="#tasks" id="n-tasks"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Tasks</a>
+</div></nav>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Settings"><div>
+<h2>Settings</h2>
+<div class="card" id="acct" style="margin:0;display:grid;gap:.6rem"></div>
+<label>Your name<input id="name" autocomplete="given-name" maxlength="60" placeholder="So Shirya can say hi"></label>
+<label>Appearance<select id="theme"><option value="auto">Match my phone</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label class="opt"><span>Gentle reminders</span><input type="checkbox" id="notify"></label>
+<p class="muted" style="margin:0;font-size:.9rem">Reminders appear while Shirya is open. Phone notifications when it’s closed are coming later.</p>
+<button class="ghost" id="clear" type="button">Clear all my data</button>
+<button id="close" type="button">Done</button>
+</div></div>
+<div class="modal" id="auth" hidden><div class="auth" id="authbox" role="dialog" aria-modal="true" aria-labelledby="at"></div></div>
+<div id="toast" role="status" hidden></div>
+<script>
+const SB='https://bponjhwciqnfkbcsqrbk.supabase.co',KEY='sb_publishable_8747fYyAj7NAS_Qqc5RXKA_7CST2ILT',AK='shirya:auth',SK='shirya:v3',UP={Prefer:'resolution=merge-duplicates,return=minimal'};
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dk=x=>new Date(x).toLocaleDateString('en-CA');
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+let S={name:'',theme:'auto',notify:false,hours:'',money:'',history:[],log:[],tasks:[],nudged:'',guestChats:0},A=null;
+try{const s=JSON.parse(localStorage.getItem(SK));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+try{A=JSON.parse(localStorage.getItem(AK))}catch(e){}
+function save(){S.history=S.history.slice(-40);S.log=S.log.slice(-60);try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+const nm=()=>S.name?', '+S.name:'';
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+function theme(){const r=document.documentElement;S.theme==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=S.theme}
+
+/* map */
+const toRow=t=>({id:t.id,title:String(t.title).slice(0,200),step:t.step?String(t.step).slice(0,300):null,bucket:t.bucket,status:t.status,added_at:new Date(t.added).toISOString(),done_at:t.doneAt?new Date(t.doneAt).toISOString():null});
+const fromRow=r=>({id:r.id,title:r.title,step:r.step||'',bucket:r.bucket,status:r.status,added:Date.parse(r.added_at),doneAt:r.done_at?Date.parse(r.done_at):null});
+/* endmap */
+
+/* cloud */
+async function req(m,p,b,h,tok){const r=await fetch(SB+p,{method:m,headers:Object.assign({apikey:KEY,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{},h||{}),body:b?JSON.stringify(b):undefined});
+const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+if(!r.ok){const e=new Error((d&&(d.msg||d.message||d.error_description))||'Request failed');e.code=d&&(d.error_code||d.code);e.status=r.status;throw e}return d}
+function setSession(d){A={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600),user:{id:d.user.id,email:d.user.email}};try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}}
+function dropSession(){A=null;try{localStorage.removeItem(AK)}catch(e){}}
+async function fresh(){if(!A||A.expires_at*1000-6e4>Date.now())return;try{setSession(await req('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:A.refresh_token}))}catch(e){if([400,401,403].includes(e.status)){dropSession();uiSync()}}}
+async function api(m,p,b,h){await fresh();return req(m,p,b,h,A&&A.access_token)}
+function cloud(m,p,b,h){if(!A)return;api(m,p,b,h).catch(()=>toast('Couldn’t sync just now. Your changes are saved on this device.'))}
+const pushTasks=l=>l.length&&cloud('POST','/rest/v1/tasks?on_conflict=id',l.map(toRow),UP);
+const pushProfile=()=>A&&cloud('PATCH','/rest/v1/profiles?id=eq.'+A.user.id,{name:S.name||null,theme:S.theme,notify:S.notify});
+async function afterLogin(){try{
+const rows=await api('GET','/rest/v1/tasks?select=*&limit=1000'),ids=new Set(rows.map(r=>r.id)),extra=S.tasks.filter(t=>!ids.has(t.id));
+if(extra.length)await api('POST','/rest/v1/tasks?on_conflict=id',extra.map(toRow),UP);
+S.tasks=rows.map(fromRow).concat(extra);
+const p=((await api('GET','/rest/v1/profiles?select=name,theme,notify&id=eq.'+A.user.id))||[])[0]||{};
+if(p.name)S.name=p.name;if(p.theme&&p.theme!=='auto')S.theme=p.theme;S.notify=!!p.notify||S.notify;pushProfile()}
+catch(e){toast('Signed in, but syncing hit a snag. Your data is safe on this device.')}
+S.guestChats=0;save();uiSync();render()}
+async function logout(){try{await api('POST','/auth/v1/logout')}catch(e){}dropSession();try{localStorage.removeItem(SK)}catch(e){}location.reload()}
+async function handleHash(){const h=location.hash.slice(1);if(!/access_token=|error_description=/.test(h))return false;
+const q=new URLSearchParams(h);history.replaceState(null,'',location.pathname);
+if(q.get('error_description')){authOpen('login',q.get('error_description'));return true}
+try{const tok=q.get('access_token'),u=await req('GET','/auth/v1/user',null,null,tok);
+setSession({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});
+if(q.get('type')==='recovery'){uiSync();authOpen('newpw');return true}
+await afterLogin();toast('You’re in. Welcome! 🎉')}catch(e){authOpen('login','That link has expired. Please log in or ask for a new one.')}return true}
+
+/* auth ui */
+let amode='signup';
+const errText=e=>({invalid_credentials:'That email and password don’t match. Please try again.',user_already_exists:'An account with this email already exists. Try logging in instead.',email_exists:'An account with this email already exists. Try logging in instead.',email_not_confirmed:'Please confirm your email first. Check your inbox for the link.',over_email_send_rate_limit:'Too many emails were sent. Please wait a few minutes and try again.',weak_password:'That password is too weak. Use at least 8 characters.',signup_disabled:'Sign ups are paused right now.',same_password:'Choose a password you haven’t used before.'})[e.code]||(!e.status||e.status>=500?'Something went wrong on our side. Please try again in a moment.':e.message);
+function authOpen(mode,msg,note){amode=mode;authDraw(msg,note);$('auth').hidden=false;setTimeout(()=>{const f=$('authbox').querySelector('input');if(f)f.focus()},30)}
+function authClose(){$('auth').hidden=true}
+function authDraw(msg,note){const m=amode;
+const H={signup:['Create your free account','Keep your plans, streaks and progress safe on every device.'],login:['Welcome back','Log in to pick up where you left off.'],reset:['Reset your password','Enter your email and we’ll send you a link to choose a new one.'],newpw:['Choose a new password','Use at least 8 characters.'],sent:['Check your email',note||'']}[m];
+const fld=(l,n,t,ac,ph,x)=>`<label class="field">${l}<input name="${n}" type="${t}" autocomplete="${ac}" placeholder="${ph}"${x||''}></label>`;
+const pw=(l,ac,ph,min)=>`<label class="field">${l}<span class="pw"><input name="password" type="password" required minlength="${min}" autocomplete="${ac}" placeholder="${ph}"><button type="button" data-show>Show</button></span></label>`;
+let f='';
+if(m==='signup')f+=fld('Your name','name','text','given-name','e.g. Amina',' maxlength="60"');
+if(m!=='newpw')f+=fld('Email','email','email','email','you@example.com',' required');
+if(m==='signup')f+=pw('Password','new-password','At least 8 characters',8);
+if(m==='login')f+=pw('Password','current-password','Your password',1);
+if(m==='newpw')f+=pw('New password','new-password','At least 8 characters',8);
+const tabs=m==='signup'||m==='login'?`<div class="tabs"><button type="button" data-mode="signup" class="${m==='signup'?'on':''}">Create account</button><button type="button" data-mode="login" class="${m==='login'?'on':''}">Log in</button></div>`:'';
+const body=m==='sent'?'<button class="btn" type="button" data-close style="width:100%;margin-top:1rem">Got it</button>':`<form id="authf">${f}<button class="btn" id="authgo" style="width:100%">${{signup:'Create account',login:'Log in',reset:'Send reset link',newpw:'Save new password'}[m]}</button></form>`;
+const foot=(m==='login'?'<p class="fine"><button class="link" type="button" data-mode="reset">Forgot your password?</button></p>':'')+(m==='reset'?'<p class="fine"><button class="link" type="button" data-mode="login">Back to log in</button></p>':'')+`<p class="fine">${m==='signup'||m==='login'?'<button class="link" type="button" data-close>Continue as a guest</button><br>':''}Your tasks are private to you.</p>`;
+$('authbox').innerHTML=`<button class="iconbtn xclose" type="button" data-close aria-label="Close">×</button><div class="logo">🧭 Shirya</div><h2 id="at">${H[0]}</h2><p class="muted" style="margin:0">${esc(H[1])}</p>${tabs}${msg?`<div class="err" role="alert">${esc(msg)}</div>`:''}${body}${foot}`}
+function showErr(m){const b=$('authbox');let d=b.querySelector('.err');if(!d){d=el('div','err');d.setAttribute('role','alert');b.querySelector('form').before(d)}d.textContent=m}
+async function doAuth(f){const m=amode,go=$('authgo'),old=go.textContent;go.disabled=true;go.textContent='One moment…';
+const email=String(f.get('email')||'').trim(),pw=String(f.get('password')||''),ru='redirect_to='+encodeURIComponent(location.origin);
+try{
+if(m==='login'){setSession(await req('POST','/auth/v1/token?grant_type=password',{email,password:pw}));authClose();await afterLogin();toast('Welcome back'+nm()+'! 💛')}
+else if(m==='signup'){const d=await req('POST','/auth/v1/signup?'+ru,{email,password:pw,data:{name:String(f.get('name')||'').trim()}});
+if(d.access_token){setSession(d);authClose();await afterLogin();toast('Account created. Your progress is now saved. 🎉')}
+else{amode='sent';authDraw('',`We sent a confirmation link to ${email}. Open it to finish creating your account.`)}}
+else if(m==='reset'){await req('POST','/auth/v1/recover?'+ru,{email});amode='sent';authDraw('',`If an account exists for ${email}, a reset link is on its way.`)}
+else if(m==='newpw'){await api('PUT','/auth/v1/user',{password:pw});authClose();await afterLogin();toast('Password updated. You’re all set. 🔒')}
+}catch(e){go.disabled=false;go.textContent=old;showErr(errText(e))}}
+document.addEventListener('submit',e=>{if(e.target.id!=='authf')return;e.preventDefault();doAuth(new FormData(e.target))});
+function uiSync(){theme();$('name').value=S.name;$('theme').value=S.theme;$('notify').checked=S.notify;$('loginb').hidden=!!A;$('clear').hidden=!!A;
+$('acct').innerHTML=A?`<p style="margin:0">Signed in as <b>${esc(A.user.email)}</b>. Your progress is saved to your account.</p><button class="ghost" id="logout" type="button">Log out</button>`:`<p style="margin:0">You’re trying Shirya as a guest. Your data lives on this device only.</p><button type="button" data-auth="signup">Create free account</button>`}
+
+/* stats */
+const open=()=>S.tasks.filter(t=>t.status==='todo'&&t.bucket==='now');
+const missed=()=>open().filter(t=>dk(t.added)<dk(Date.now()));
+function stats(){const by={};S.tasks.forEach(t=>{if(t.status==='done'&&t.doneAt){const k=dk(t.doneAt);by[k]=(by[k]||0)+1}});
+let s=0;const d=new Date();if(!by[dk(d)])d.setDate(d.getDate()-1);while(by[dk(d)]){s++;d.setDate(d.getDate()-1)}
+const cells=[];let week=0,active=0;for(let i=27;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const n=by[dk(x)]||0;cells.push([dk(x),n]);if(n)active++;if(i<7)week+=n}
+const total=Object.values(by).reduce((a,b)=>a+b,0);
+return{streak:s,cells,week,active,total,today:by[dk(new Date())]||0,rate:total+open().length?Math.round(total/(total+open().length)*100):null}}
+function cheer(st){if(st.streak>=3)return`${st.streak} days in a row${nm()}! That’s real consistency. Pat yourself on the back, you’ve earned it. 🌟`;
+if(st.today>0)return`You finished ${st.today} ${st.today>1?'tasks':'task'} today${nm()}. Proud of you. Small steps add up. 💛`;
+if(st.total>0)return`Welcome back${nm()}. A fresh day, and one small step is enough. 🌱`;
+return`Hi${nm()}! Tell Shirya what’s on your mind and I’ll turn it into a calm plan. 🌱`}
+function nudgeMsg(){const t=missed()[0];if(!t)return'';const q=`“${t.title}”`;
+return[`${q} is still waiting for you${nm()}. No pressure, just one tiny step today 💛`,`It’s okay that ${q} slipped${nm()}. Want to give it ten minutes today?`,`Gentle nudge${nm()}: ${q} hasn’t been forgotten. You’ve got this 🌱`][new Date().getDate()%3]}
+function nudge(){if(!S.notify||!missed().length||S.nudged===dk(Date.now()))return;S.nudged=dk(Date.now());save();const m=nudgeMsg();toast(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('Shirya',{body:m})}catch(e){}}
+
+/* views */
+function row(t){const d=t.status==='done';return`<div class="item${d?' done':''}"><label><input type="checkbox" data-done="${t.id}"${d?' checked':''}><span>${esc(t.title)}${t.step&&!d?`<small>First step: ${esc(t.step)}</small>`:''}</span></label>${t.bucket==='later'&&!d?`<button class="mini" data-up="${t.id}" type="button">Move up</button>`:''}<button class="x" data-del="${t.id}" type="button" aria-label="Remove ${esc(t.title)}">×</button></div>`}
+const done=()=>S.tasks.filter(t=>t.status==='done').sort((a,b)=>b.doneAt-a.doneAt);
+function dashboard(){const st=stats(),h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+if(!S.tasks.length&&!S.log.length){$('dash').innerHTML=`<h1>Too many plans, too little time?</h1><p class="muted">List everything you’re trying to do. Shirya checks it against your hours and money, then tells you what to do now, what can wait, and what to let go of.</p><p><a class="btn" href="#chat">Try it now</a> ${A?'':'<button class="ghost" type="button" data-auth="login">Log in</button>'}</p>${A?'':'<p class="muted" style="font-size:.9rem">No sign-up needed to try it. Create a free account later to keep your progress.</p>'}<h2 style="margin-top:1.5rem">How it works</h2><ol><li>List everything you want to do. No format needed.</li><li>Add the hours and money you really have this week.</li><li>Get each plan sorted, then find your tasks here, with streaks to keep you going.</li></ol>`;return}
+const cells=st.cells.map(([d,n])=>`<i class="${n?'l'+Math.min(n,3):''}" title="${d}: ${n} done" aria-label="${d}: ${n} done"></i>`).join('');
+const todo=open().slice(0,5),dn=done().slice(0,5);
+$('dash').innerHTML=`<h1>${g}${nm()}</h1><div class="card cheer">${esc(cheer(st))}</div>${A?'':'<div class="card"><b>Enjoying Shirya?</b> <span class="muted">Create a free account to keep your progress on every device.</span><br><button style="margin-top:.6rem" type="button" data-auth="signup">Save my progress</button></div>'}${S.notify&&missed().length?`<div class="card nudge">${esc(nudgeMsg())}</div>`:''}
+<div class="grid"><div class="stat"><b>${st.streak}</b><span>day streak</span></div><div class="stat"><b>${st.week}</b><span>done this week</span></div><div class="stat"><b>${st.rate==null?'–':st.rate+'%'}</b><span>completion</span></div><div class="stat"><b>${st.active}/28</b><span>active days</span></div></div>
+<div class="card"><h2>Your last 4 weeks</h2><div class="heat" role="img" aria-label="Consistency over the last 28 days">${cells}</div><p class="muted" style="margin:.6rem 0 0;font-size:.85rem">Darker days mean more tasks finished.</p></div>
+<div class="card"><h2>To do</h2>${todo.length?todo.map(row).join(''):'<p class="muted">All clear. Add more in Chat or Tasks.</p>'}</div>
+<div class="card"><h2>Completed</h2>${dn.length?dn.map(row).join(''):'<p class="muted">Finished tasks will show up here.</p>'}</div>`}
+function tasksView(){const later=S.tasks.filter(t=>t.status==='todo'&&t.bucket==='later');
+const sec=(h,l,e)=>`<div class="card"><h2>${h} (${l.length})</h2>${l.length?l.map(row).join(''):`<p class="muted">${e}</p>`}</div>`;
+$('tlist').innerHTML=sec('To do',open(),'Nothing here. Add a task above, or ask Shirya to sort your plans.')+sec('Do later',later,'Plans that can wait will show up here.')+sec('Completed',done().slice(0,15),'Finished tasks appear here.')}
+function render(){dashboard();tasksView()}
+const views=['dashboard','chat','tasks'];
+function route(){const r=views.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';views.forEach(v=>{$('v-'+v).hidden=v!==r;$('n-'+v).classList.toggle('on',v===r)});render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* tasks */
+function addTasks(list){const add=[];list.forEach(v=>{if(!v||!v.plan||v.verdict==='drop')return;if(S.tasks.some(t=>t.status==='todo'&&t.title.toLowerCase()===String(v.plan).toLowerCase()))return;const t={id:uid(),title:String(v.plan).slice(0,200),step:v.next_step||'',bucket:v.verdict==='now'?'now':'later',status:'todo',added:Date.now()};S.tasks.push(t);add.push(t)});pushTasks(add);return add.length}
+function addOne(){const v=$('newt').value.trim();if(!v)return;const t={id:uid(),title:v,step:'',bucket:'now',status:'todo',added:Date.now()};S.tasks.push(t);$('newt').value='';save();pushTasks([t]);render()}
+$('addb').onclick=addOne;$('newt').addEventListener('keydown',e=>{if(e.key==='Enter')addOne()});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.done;if(!id)return;const t=S.tasks.find(x=>x.id===id);if(!t)return;t.status=e.target.checked?'done':'todo';t.doneAt=e.target.checked?Date.now():null;save();pushTasks([t]);render();
+if(e.target.checked)toast([`Well done${nm()}. One less thing to carry 💛`,`Nice work${nm()}! You’re building something good 🌟`,`That’s one more step. Proud of you${nm()} 🌱`][Math.floor(Math.random()*3)])});
+document.addEventListener('click',e=>{const T=e.target;
+if(T.closest('[data-close]'))return authClose();
+const am=T.closest('[data-mode]');if(am){amode=am.dataset.mode;return authDraw()}
+const sh=T.closest('[data-show]');if(sh){const i=sh.previousElementSibling;i.type=i.type==='password'?'text':'password';sh.textContent=i.type==='password'?'Show':'Hide';return}
+const au=T.closest('[data-auth]');if(au){$('sheet').hidden=true;return authOpen(au.dataset.auth)}
+if(T.id==='logout')return logout();
+const b=T.closest('[data-del],[data-up]');if(!b)return;const id=b.dataset.del||b.dataset.up;
+if(b.dataset.del){S.tasks=S.tasks.filter(x=>x.id!==id);cloud('DELETE','/rest/v1/tasks?id=eq.'+id)}else{const t=S.tasks.find(x=>x.id===id);if(t){t.bucket='now';t.added=Date.now();pushTasks([t])}}save();render()});
+
+/* chat */
+const log=$('log'),box=$('box'),send=$('send'),labels={now:'Do now',later:'Do later',drop:'Let go for now'};
+function bubble(c,x){const d=el('div','msg '+c,x);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function showVerdicts(list){['now','later','drop'].forEach(k=>{const items=list.filter(v=>v&&v.verdict===k);if(!items.length)return;const g=el('div','group g-'+k),ul=el('ul');g.appendChild(el('h3','',labels[k]+' ('+items.length+')'));
+items.forEach(v=>{const li=el('li');li.appendChild(el('b','',v.plan||''));li.appendChild(el('span','',v.reason||''));if(k==='now'&&v.next_step)li.appendChild(el('em','','First step: '+v.next_step));ul.appendChild(li)});g.appendChild(ul);log.appendChild(g)});log.scrollTop=log.scrollHeight}
+function parse(x){const t=String(x||'').replace(/```json|```/g,''),a=t.indexOf('{'),z=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,z+1))}catch(e){return{message:String(x||'').trim(),verdicts:[]}}}
+async function go(){const text=box.value.trim();if(!text){box.focus();return}
+if(!A&&(S.guestChats||0)>=5){bubble('ai','You’ve tried Shirya a few times. Create a free account to keep chatting and save your progress. 💛');authOpen('signup');return}
+const todo=open().map(t=>t.title).slice(0,8);
+S.history.push({role:'user',content:`[Name: ${S.name||'unknown'}. This week: ${$('hours').value||'unknown'} free hours; ₦${$('money').value||'unknown'} to spend. Already on their list: ${todo.join('; ')||'nothing'}.]\n${text}`});
+bubble('me',text);S.log.push({t:'me',text});save();box.value='';send.disabled=true;const wait=bubble('ai wait','Thinking it through…');
+try{const h=S.history.slice(-12);while(h.length&&h[0].role!=='user')h.shift();
+const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:h})});
+if(!r.ok){const j=await r.json().catch(()=>({}));throw{code:j.error||'failed'}}
+const res=await r.json();wait.remove();const out=parse(res.text);S.history.push({role:'assistant',content:JSON.stringify(out)});
+if(!A)S.guestChats=(S.guestChats||0)+1;
+if(out.message){bubble('ai',out.message);S.log.push({t:'ai',text:out.message})}
+if(Array.isArray(out.verdicts)&&out.verdicts.length){S.log.push({t:'v',list:out.verdicts});showVerdicts(out.verdicts);const n=addTasks(out.verdicts);if(n)toast(`Added ${n} to your tasks. Find them in the Tasks tab.`)}
+save();render()}
+catch(e){wait.remove();S.history.pop();S.log.pop();save();const c=e&&e.code;
+bubble('ai',c==='not_configured'?'Shirya’s AI isn’t switched on yet. Please check back soon.':c==='rate_limited'?'That was a lot of requests. Wait a few minutes, then try again.':'Something went wrong, and your message wasn’t sent. Press the button to try again.');box.value=text}
+send.disabled=false}
+send.onclick=go;box.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go()});
+$('ex').onclick=()=>{box.value='Open a small shop, finish my school project, learn English, save ₦50,000, help on the farm, start a YouTube channel';$('hours').value=$('hours').value||10;$('money').value=$('money').value||20000;box.focus()};
+$('checkin').onclick=()=>{const w=Date.now()-6048e5,f=S.tasks.filter(t=>t.status==='done'&&t.doneAt>w).map(t=>t.title),n=open().map(t=>t.title);
+box.value=`Weekly check-in. Finished: ${f.join(', ')||'nothing yet'}. Not finished: ${n.join(', ')||'nothing'}. Here are my hours and money for the new week. Please re-sort what’s left.`;$('hours').focus()};
+$('hours').onchange=$('money').onchange=()=>{S.hours=$('hours').value;S.money=$('money').value;save()};
+
+/* settings */
+const sheet=$('sheet');
+$('gear').onclick=()=>{sheet.hidden=false;$('close').focus()};$('close').onclick=()=>sheet.hidden=true;
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.hidden=true});$('auth').addEventListener('click',e=>{if(e.target===$('auth'))authClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){sheet.hidden=true;authClose()}});
+let pt;$('name').oninput=e=>{S.name=e.target.value.trim();save();render();clearTimeout(pt);pt=setTimeout(pushProfile,800)};
+$('theme').onchange=e=>{S.theme=e.target.value;theme();save();pushProfile()};
+$('notify').onchange=e=>{S.notify=e.target.checked;save();pushProfile();try{if(S.notify&&window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(x){}
+toast(S.notify?'Gentle reminders are on. I’ll nudge softly when something slips.':'Reminders are off.');render()};
+$('clear').onclick=function(){if(this.dataset.sure){try{localStorage.removeItem(SK)}catch(e){}location.reload();return}
+this.dataset.sure=1;this.textContent='Tap again to clear everything';setTimeout(()=>{delete this.dataset.sure;this.textContent='Clear all my data'},4000)};
+
+/* start */
+$('hours').value=S.hours||'';$('money').value=S.money||'';uiSync();
+S.log.forEach(e=>e.t==='v'?showVerdicts(e.list):bubble(e.t==='me'?'me':'ai',e.text));
+route();handleHash().then(h=>{if(!h&&A)afterLogin()});nudge();setInterval(nudge,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden){nudge();render()}});
+</script>
+</body>
+</html>

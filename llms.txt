@@ -1,0 +1,3 @@
+# Shirya
+
+> Shirya is a free AI planner for people with more plans than time or money. You list your plans, add your free hours and money, and it sorts each plan into do now, do later or let go, with a reason and a first step. It also has a task dashboard with streaks, a four-week consistency grid, and gentle reminders. You can try it without signing up. Works in English and Hausa.
